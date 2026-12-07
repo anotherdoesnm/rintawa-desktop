@@ -46,6 +46,16 @@
             # Without the sandbox the builder's HOME points at a path that must not
             # survive between builds; keep it inside the build directory.
             preBuild = "export HOME=$TMPDIR";
+
+            # Size-oriented release profile without touching the core repository.
+            # LTO is deliberately absent: its peak memory exceeds the 4 GiB this
+            # container has and the OOM killer takes the whole machine down.
+            env = {
+              CARGO_PROFILE_RELEASE_OPT_LEVEL = "z";
+              CARGO_PROFILE_RELEASE_PANIC = "abort";
+              CARGO_PROFILE_RELEASE_STRIP = "symbols";
+              CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "1";
+            };
             meta = {
               description = "Local-first runtime for persistent interactive Worlds";
               license = lib.licenses.gpl3Only;
