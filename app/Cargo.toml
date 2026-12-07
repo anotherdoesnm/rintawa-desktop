@@ -1,0 +1,17 @@
+[workspace]
+
+[package]
+name = "rintawa-desktop"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-only"
+publish = false
+description = "Desktop shell that hosts the local Rintawa interface in a native window"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+rintawa-supervisor = { path = "../crates/supervisor" }
+tauri = { version = "2", features = [] }

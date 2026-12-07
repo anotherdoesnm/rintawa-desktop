@@ -1,0 +1,10 @@
+[package]
+name = "rintawa-supervisor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Supervises one Rintawa Host process and reports its private launch URL"
+
+[dependencies]
+thiserror = "2"
